@@ -31,13 +31,18 @@
         <a href="#how-it-works">How it works</a>
         <a href="#contact">Contact</a>
       </div>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </nav>
 
+  <div class="first-screen">
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-text">
-        <h1 class="typewriter" aria-label="More replies. Less manual work."><span class="typewriter-line"></span><br><span class="typewriter-line"></span><br><span class="typewriter-line"></span></h1>
+        <h1 class="typewriter" aria-label="Work smarter, not harder. with breekcodes."><span class="typewriter-line"></span><br><span class="typewriter-line"></span><br><span class="typewriter-line"></span></h1>
         <p class="subtext">Built by AI experts, for agencies ready to put AI to work.</p>
         <a href="[CALENDLY_LINK]" class="btn">Book a call &rarr;</a>
       </div>
@@ -68,6 +73,7 @@
       </div>
     </div>
   </section>
+  </div>
 
   <hr class="divider">
 
@@ -125,7 +131,7 @@
   <hr class="divider">
 
   <section id="contact" class="cta">
-    <h2>Let's automate your outbound.</h2>
+    <h2>Let's automate your business.</h2>
     <a href="[CALENDLY_LINK]" class="btn">Book a call &rarr;</a>
     <p class="cta-email"><a href="mailto:vedant@breekcodes.com">vedant@breekcodes.com</a></p>
   </section>
@@ -133,16 +139,39 @@
   <hr class="divider">
 
   <footer class="footer">
-    <span>&copy; 2026 Breekcodes</span>
-    <a href="[LINKEDIN_URL]">LinkedIn</a>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">breekcodes</a>
+        <p>AI automation for businesses that want to move faster.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="mailto:vedant@breekcodes.com">vedant@breekcodes.com</a>
+        <a href="https://www.linkedin.com/in/vedant-srivastava-b299b9364">CEO LinkedIn</a>
+        <a href="https://linkedin.com/company/breekcode">Company LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Breekcodes. All rights reserved.</span>
+    </div>
   </footer>
 
   <script>
+    document.querySelector('.nav-toggle').addEventListener('click', function () {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+
     (function () {
       var spans = document.querySelectorAll('.typewriter-line');
-      var line1 = 'More replies.';
-      var parts = ['Less ', 'manual'];
-      var words = ['manual', 'exhausting', 'stressful', 'repetitive', 'manual'];
+      var line1 = 'Work smarter,';
+      var parts = ['not ', 'harder'];
+      var words = ['harder', 'slower', 'manual', 'stressed', 'harder'];
       var wordIndex = 0;
       var i = 0;
 
@@ -200,11 +229,7 @@
 
       function cycleWords() {
         wordIndex++;
-        if (wordIndex >= words.length) {
-          document.querySelector('.hero .subtext').classList.add('visible');
-          document.querySelector('.hero .btn').classList.add('visible');
-          return;
-        }
+        if (wordIndex >= words.length) return;
 
         var el = spans[1].querySelector('.word-rotate');
         el.classList.add('roll-out');
@@ -224,7 +249,9 @@
         setTimeout(function () {
           typeLine2(function () {
             setTimeout(function () {
-              typePlain(spans[2], 'work.', function () {
+              typePlain(spans[2], 'with breekcodes.', function () {
+                document.querySelector('.hero .subtext').classList.add('visible');
+                document.querySelector('.hero .btn').classList.add('visible');
                 setTimeout(cycleWords, 1200);
               });
             }, 300);
