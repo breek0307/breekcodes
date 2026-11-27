@@ -14,6 +14,21 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text);
+  border-radius: 2px;
 }
 
 body {
@@ -109,17 +124,22 @@ section {
 /* ---- First screen ---- */
 
 .first-screen {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
 }
 
 /* ---- Hero ---- */
 
 .hero {
-  padding-top: 72px;
-  padding-bottom: 16px;
+  padding-top: 56px;
+  padding-bottom: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
 
 .hero .label {
@@ -228,8 +248,9 @@ section {
 /* ---- Services ---- */
 
 .services {
-  padding-top: 20px;
-  padding-bottom: 24px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  flex-shrink: 0;
 }
 
 .services-grid {
@@ -557,6 +578,13 @@ section {
 /* ---- Mobile + small tablet (768px and below) ---- */
 
 @media (max-width: 768px) {
+  .first-screen {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
   /* Nav hamburger */
   .nav-toggle {
     display: flex;
